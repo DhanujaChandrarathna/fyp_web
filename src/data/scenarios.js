@@ -97,7 +97,7 @@ export const scenarios = [
     ],
     results: {
       'a|freq': {
-        img: 'figures/load-change/a-freq.png',
+        img: 'figures/load-change/a/freq.png',
         caption:
           'Fig TBD — Frequency at bus 6 through the load adding and shedding sequence, with and without BESS.',
         metrics: [
@@ -135,7 +135,7 @@ export const scenarios = [
         note: 'The converter responds in both directions from the same droop characteristic; no mode switch occurs between the two events.',
       },
       'a|share': {
-        img: 'figures/load-change/a-share.png',
+        img: 'figures/load-change/a/share.png',
         caption:
           'Fig 4.6 — Active power sharing between the three synchronous units and the BESS.',
         metrics: [
@@ -168,7 +168,7 @@ export const scenarios = [
         note: 'Pre-disturbance values against post-load-add values. After the load shed at t = 15 s the BESS reverses to absorb 2.32 MW.',
       },
       'b|freq': {
-        img: 'figures/load-change/b-freq.png',
+        img: 'figures/load-change/b/freq.png',
         caption: 'Fig TBD — Frequency at bus 6 for load event option 2.',
         metrics: [
           { k: 'Nadir', v: 'TBD' },
@@ -178,13 +178,13 @@ export const scenarios = [
         note: 'Load event option 2 is not yet defined. Supply the event description and metrics.',
       },
       'b|share': {
-        img: 'figures/load-change/b-share.png',
+        img: 'figures/load-change/b/share.png',
         caption: 'Fig TBD — Active power sharing for load event option 2.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'Load event option 2 is not yet defined.',
       },
       'c|freq': {
-        img: 'figures/load-change/c-freq.png',
+        img: 'figures/load-change/c/freq.png',
         caption: 'Fig TBD — Frequency at bus 6 for load event option 3.',
         metrics: [
           { k: 'Nadir', v: 'TBD' },
@@ -194,7 +194,7 @@ export const scenarios = [
         note: 'Load event option 3 is not yet defined. Supply the event description and metrics.',
       },
       'c|share': {
-        img: 'figures/load-change/c-share.png',
+        img: 'figures/load-change/c/share.png',
         caption: 'Fig TBD — Active power sharing for load event option 3.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'Load event option 3 is not yet defined.',
@@ -250,7 +250,7 @@ export const scenarios = [
     ],
     results: {
       'g2|freq': {
-        img: 'figures/gen-trip/g2-freq.png',
+        img: 'figures/gen-trip/g2/freq.png',
         caption:
           'Fig TBD — Frequency at bus 6 following the loss of generator 2, with and without BESS.',
         metrics: [
@@ -283,7 +283,7 @@ export const scenarios = [
         note: 'The converter saturates at its 40 MW rating for most of the event, so the response is rating-limited rather than droop-limited.',
       },
       'g2|share': {
-        img: 'figures/gen-trip/g2-share.png',
+        img: 'figures/gen-trip/g2/share.png',
         caption:
           'Fig TBD — Active power sharing following the loss of generator 2.',
         metrics: [
@@ -294,7 +294,7 @@ export const scenarios = [
         note: 'Power sharing values for this case are not in the report. Supply the exported plot and the settled outputs.',
       },
       'g3|freq': {
-        img: 'figures/gen-trip/g3-freq.png',
+        img: 'figures/gen-trip/g3/freq.png',
         caption:
           'Fig TBD — Frequency at bus 6 following the loss of generator 3.',
         metrics: [
@@ -306,7 +306,7 @@ export const scenarios = [
         note: 'The generator 3 trip case is not in the report. Scaffolded for a later run.',
       },
       'g3|share': {
-        img: 'figures/gen-trip/g3-share.png',
+        img: 'figures/gen-trip/g3/share.png',
         caption:
           'Fig TBD — Active power sharing following the loss of generator 3.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
@@ -525,20 +525,20 @@ export const scenarios = [
           {
             v: 'pv3',
             label: '17 MW generator + 3 MW PV',
-            panel: 'figures/pv-integration/panel-pv3.png',
+            panel: 'figures/pv-integration/pv3/profile.png',
             panelCaption:
               'Irradiance and cell temperature profile — 17 MW generator + 3 MW PV',
-            blockDiagram: 'figures/pv-integration/block-diagram-pv3.png',
+            blockDiagram: 'figures/pv-integration/pv3/block-diagram.png',
             blockDiagramCaption:
               'Fig 4.23 — 17 MW synchronous generator with 3 MW PV at bus 5',
           },
           {
             v: 'pv20',
             label: '20 MW PV',
-            panel: 'figures/pv-integration/panel-pv20.png',
+            panel: 'figures/pv-integration/pv20/profile.png',
             panelCaption:
               'Irradiance and cell temperature profile — 20 MW PV',
-            blockDiagram: 'figures/pv-integration/block-diagram-pv20.png',
+            blockDiagram: 'figures/pv-integration/pv20/block-diagram.png',
             blockDiagramCaption:
               'Fig 4.24 — 20 MW PV at bus 5, no local synchronous unit',
           },
@@ -556,7 +556,7 @@ export const scenarios = [
     ],
     results: {
       'pv3|freq': {
-        img: 'figures/pv-integration/pv3-freq.png',
+        img: 'figures/pv-integration/pv3/freq.png',
         caption:
           'Fig 4.26 — Frequency at bus 6 for the 17 MW generator + 3 MW PV configuration.',
         metrics: [
@@ -567,14 +567,14 @@ export const scenarios = [
         note: 'The comparison case. Retaining 17 MW of synchronous capacity holds a shallower nadir and settles sooner, showing that displacing synchronous generation with PV degrades frequency stability.',
       },
       'pv3|share': {
-        img: 'figures/pv-integration/pv3-share.png',
+        img: 'figures/pv-integration/pv3/share.png',
         caption:
           'Fig TBD — Active power sharing for the 17 MW generator + 3 MW PV configuration.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'A power sharing figure may not have been exported for this configuration. Confirm whether one exists.',
       },
       'pv20|freq': {
-        img: 'figures/pv-integration/pv20-freq.png',
+        img: 'figures/pv-integration/pv20/freq.png',
         caption:
           'Fig 4.29 — Frequency at bus 6 through the irradiance step and subsequent load shed.',
         metrics: [
@@ -608,7 +608,7 @@ export const scenarios = [
         note: 'Without the BESS the excursion leaves the 49.5 – 50.5 Hz operating band. With the BESS it stays inside it.',
       },
       'pv20|share': {
-        img: 'figures/pv-integration/pv20-share.png',
+        img: 'figures/pv-integration/pv20/share.png',
         caption:
           'Fig 4.30 — Active power sharing through the irradiance step and load shed.',
         metrics: [
@@ -684,7 +684,7 @@ export const scenarios = [
     ],
     results: {
       'add|l1|freq': {
-        img: 'figures/sfr/add-l1-freq.png',
+        img: 'figures/sfr/add/l1/freq.png',
         caption:
           'Fig 4.32 — Frequency restoration after a 90 MW step load, with and without BESS.',
         metrics: [
@@ -720,7 +720,7 @@ export const scenarios = [
         note: 'The BESS returns to 0 MW at the end of restoration, and the SOC excursion is small enough that no separate recovery cycle is required.',
       },
       'add|l1|share': {
-        img: 'figures/sfr/add-l1-share.png',
+        img: 'figures/sfr/add/l1/share.png',
         caption:
           'Fig 4.33 — Active power sharing through primary and secondary response.',
         metrics: [
@@ -733,7 +733,7 @@ export const scenarios = [
         note: 'Generator 3 decays back to its pre-disturbance output because its participation factor is zero. The BESS likewise decays to zero as the generators take over the correction.',
       },
       'add|l2|freq': {
-        img: 'figures/sfr/add-l2-freq.png',
+        img: 'figures/sfr/add/l2/freq.png',
         caption: 'Fig TBD — Frequency restoration for load adding, option 2.',
         metrics: [
           { k: 'Nadir', v: 'TBD' },
@@ -743,13 +743,13 @@ export const scenarios = [
         note: 'Load option 2 is not yet defined. Supply the load description and metrics.',
       },
       'add|l2|share': {
-        img: 'figures/sfr/add-l2-share.png',
+        img: 'figures/sfr/add/l2/share.png',
         caption: 'Fig TBD — Active power sharing for load adding, option 2.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'Load option 2 is not yet defined.',
       },
       'add|l3|freq': {
-        img: 'figures/sfr/add-l3-freq.png',
+        img: 'figures/sfr/add/l3/freq.png',
         caption: 'Fig TBD — Frequency restoration for load adding, option 3.',
         metrics: [
           { k: 'Nadir', v: 'TBD' },
@@ -759,13 +759,13 @@ export const scenarios = [
         note: 'Load option 3 is not yet defined. Supply the load description and metrics.',
       },
       'add|l3|share': {
-        img: 'figures/sfr/add-l3-share.png',
+        img: 'figures/sfr/add/l3/share.png',
         caption: 'Fig TBD — Active power sharing for load adding, option 3.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'Load option 3 is not yet defined.',
       },
       'shed|l1|freq': {
-        img: 'figures/sfr/shed-l1-freq.png',
+        img: 'figures/sfr/shed/l1/freq.png',
         caption: 'Fig TBD — Frequency restoration for load shedding, option 1.',
         metrics: [
           { k: 'Peak', v: 'TBD' },
@@ -775,31 +775,31 @@ export const scenarios = [
         note: 'The load shedding case under secondary regulation is not in the report. Scaffolded for a later run.',
       },
       'shed|l1|share': {
-        img: 'figures/sfr/shed-l1-share.png',
+        img: 'figures/sfr/shed/l1/share.png',
         caption: 'Fig TBD — Active power sharing for load shedding, option 1.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'The load shedding case under secondary regulation is not in the report.',
       },
       'shed|l2|freq': {
-        img: 'figures/sfr/shed-l2-freq.png',
+        img: 'figures/sfr/shed/l2/freq.png',
         caption: 'Fig TBD — Frequency restoration for load shedding, option 2.',
         metrics: [{ k: 'Peak', v: 'TBD' }],
         note: 'The load shedding case under secondary regulation is not in the report.',
       },
       'shed|l2|share': {
-        img: 'figures/sfr/shed-l2-share.png',
+        img: 'figures/sfr/shed/l2/share.png',
         caption: 'Fig TBD — Active power sharing for load shedding, option 2.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'The load shedding case under secondary regulation is not in the report.',
       },
       'shed|l3|freq': {
-        img: 'figures/sfr/shed-l3-freq.png',
+        img: 'figures/sfr/shed/l3/freq.png',
         caption: 'Fig TBD — Frequency restoration for load shedding, option 3.',
         metrics: [{ k: 'Peak', v: 'TBD' }],
         note: 'The load shedding case under secondary regulation is not in the report.',
       },
       'shed|l3|share': {
-        img: 'figures/sfr/shed-l3-share.png',
+        img: 'figures/sfr/shed/l3/share.png',
         caption: 'Fig TBD — Active power sharing for load shedding, option 3.',
         metrics: [{ k: 'Power sharing', v: 'TBD' }],
         note: 'The load shedding case under secondary regulation is not in the report.',

@@ -125,9 +125,26 @@ read off a projector. `npm run smoke` asserts this across all 32 combinations.
 
 ## Figures
 
-Filenames follow `public/figures/<scenario-id>/<selection-path>.png`, where the
-selection path is the result key with `|` replaced by `-`. Export at **1200 × 900**
-or wider; the frame scales to fit and preserves aspect ratio.
+**The folder path is the selection path.** Each selector you answer adds one
+folder level; the final selector is the filename. So choosing *Generator tripping
+event* → *Generator 2* → *Frequency* displays:
+
+```
+public/figures/gen-trip/g2/freq.png
+              │         │   └─ last selector -> filename
+              │         └─ first selector value
+              └─ scenario id
+```
+
+Nothing else is needed to connect an image — drop a PNG at the path and that
+selection shows it. A scenario with only one selector has no subfolder
+(`line-fault/freq.png`); one with three has two levels (`sfr/add/l1/freq.png`).
+Each scenario folder also holds `block-diagram.png`, shown above the selectors,
+and any option with its own diagram or input profile gets them inside that
+option's folder as `block-diagram.png` and `profile.png`.
+
+Export at **1200 × 900** or wider; the frame scales to fit and preserves aspect
+ratio.
 
 Every path below currently holds a **generated placeholder**. Drop the real export
 on top of it, keeping the filename. `npm run figures` fills any gaps and will never
@@ -138,75 +155,75 @@ Regenerate this list at any time with `npm run figures:list`.
 
 ### SC-01 — Load adding and shedding event
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/load-change/block-diagram.png` | — | Fig 4.4 — Load adding and shedding event model |
-| ☐ | `public/figures/load-change/a-freq.png` | `a\|freq` | Fig TBD — Frequency at bus 6 through the load adding and shedding sequence, with and… |
-| ☐ | `public/figures/load-change/a-share.png` | `a\|share` | Fig 4.6 — Active power sharing between the three synchronous units and the BESS. |
-| ☐ | `public/figures/load-change/b-freq.png` | `b\|freq` | Fig TBD — Frequency at bus 6 for load event option 2. |
-| ☐ | `public/figures/load-change/b-share.png` | `b\|share` | Fig TBD — Active power sharing for load event option 2. |
-| ☐ | `public/figures/load-change/c-freq.png` | `c\|freq` | Fig TBD — Frequency at bus 6 for load event option 3. |
-| ☐ | `public/figures/load-change/c-share.png` | `c\|share` | Fig TBD — Active power sharing for load event option 3. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/load-change/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/load-change/a/freq.png` | `a` → `freq` |
+| ☐ | `public/figures/load-change/a/share.png` | `a` → `share` |
+| ☐ | `public/figures/load-change/b/freq.png` | `b` → `freq` |
+| ☐ | `public/figures/load-change/b/share.png` | `b` → `share` |
+| ☐ | `public/figures/load-change/c/freq.png` | `c` → `freq` |
+| ☐ | `public/figures/load-change/c/share.png` | `c` → `share` |
 
 ### SC-02 — Generator tripping event
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/gen-trip/block-diagram.png` | — | Fig 4.8 — Generator tripping event model |
-| ☐ | `public/figures/gen-trip/g2-freq.png` | `g2\|freq` | Fig TBD — Frequency at bus 6 following the loss of generator 2, with and without BESS. |
-| ☐ | `public/figures/gen-trip/g2-share.png` | `g2\|share` | Fig TBD — Active power sharing following the loss of generator 2. |
-| ☐ | `public/figures/gen-trip/g3-freq.png` | `g3\|freq` | Fig TBD — Frequency at bus 6 following the loss of generator 3. |
-| ☐ | `public/figures/gen-trip/g3-share.png` | `g3\|share` | Fig TBD — Active power sharing following the loss of generator 3. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/gen-trip/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/gen-trip/g2/freq.png` | `g2` → `freq` |
+| ☐ | `public/figures/gen-trip/g2/share.png` | `g2` → `share` |
+| ☐ | `public/figures/gen-trip/g3/freq.png` | `g3` → `freq` |
+| ☐ | `public/figures/gen-trip/g3/share.png` | `g3` → `share` |
 
 ### SC-03 — Line fault event
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/line-fault/block-diagram.png` | — | Fig 4.12 — Line fault event model |
-| ☐ | `public/figures/line-fault/vpcc.png` | `vpcc` | Fig 4.13 — RMS voltage at the point of common coupling. |
-| ☐ | `public/figures/line-fault/ipcc.png` | `ipcc` | Fig 4.15 — Converter current at the point of common coupling. |
-| ☐ | `public/figures/line-fault/share.png` | `share` | Fig 4.19 — Active power sharing during and after the fault. |
-| ☐ | `public/figures/line-fault/freq.png` | `freq` | Fig 4.17 — Frequency at bus 6 during and after the fault, with and without BESS. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/line-fault/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/line-fault/vpcc.png` | `vpcc` |
+| ☐ | `public/figures/line-fault/ipcc.png` | `ipcc` |
+| ☐ | `public/figures/line-fault/share.png` | `share` |
+| ☐ | `public/figures/line-fault/freq.png` | `freq` |
 
 ### SC-04 — Line tripping event
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/line-trip/block-diagram.png` | — | Fig 4.20 — Post-trip radial topology |
-| ☐ | `public/figures/line-trip/freq.png` | `freq` | Fig 4.21 — Bus frequencies following the line trip, grouped by generator. |
-| ☐ | `public/figures/line-trip/share.png` | `share` | Fig 4.22 — Active power sharing following the line trip. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/line-trip/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/line-trip/freq.png` | `freq` |
+| ☐ | `public/figures/line-trip/share.png` | `share` |
 
 ### SC-05 — PV integration
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/pv-integration/block-diagram.png` | — | Fig 4.23 / 4.24 — Select a configuration to load its network model |
-| ☐ | `public/figures/pv-integration/block-diagram-pv3.png` | `config=pv3` | Fig 4.23 — 17 MW synchronous generator with 3 MW PV at bus 5 |
-| ☐ | `public/figures/pv-integration/panel-pv3.png` | `config=pv3` | Irradiance and cell temperature profile — 17 MW generator + 3 MW PV |
-| ☐ | `public/figures/pv-integration/block-diagram-pv20.png` | `config=pv20` | Fig 4.24 — 20 MW PV at bus 5, no local synchronous unit |
-| ☐ | `public/figures/pv-integration/panel-pv20.png` | `config=pv20` | Irradiance and cell temperature profile — 20 MW PV |
-| ☐ | `public/figures/pv-integration/pv3-freq.png` | `pv3\|freq` | Fig 4.26 — Frequency at bus 6 for the 17 MW generator + 3 MW PV configuration. |
-| ☐ | `public/figures/pv-integration/pv3-share.png` | `pv3\|share` | Fig TBD — Active power sharing for the 17 MW generator + 3 MW PV configuration. |
-| ☐ | `public/figures/pv-integration/pv20-freq.png` | `pv20\|freq` | Fig 4.29 — Frequency at bus 6 through the irradiance step and subsequent load shed. |
-| ☐ | `public/figures/pv-integration/pv20-share.png` | `pv20\|share` | Fig 4.30 — Active power sharing through the irradiance step and load shed. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/pv-integration/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/pv-integration/pv3/block-diagram.png` | `pv3` — network model |
+| ☐ | `public/figures/pv-integration/pv3/profile.png` | `pv3` — input profile |
+| ☐ | `public/figures/pv-integration/pv20/block-diagram.png` | `pv20` — network model |
+| ☐ | `public/figures/pv-integration/pv20/profile.png` | `pv20` — input profile |
+| ☐ | `public/figures/pv-integration/pv3/freq.png` | `pv3` → `freq` |
+| ☐ | `public/figures/pv-integration/pv3/share.png` | `pv3` → `share` |
+| ☐ | `public/figures/pv-integration/pv20/freq.png` | `pv20` → `freq` |
+| ☐ | `public/figures/pv-integration/pv20/share.png` | `pv20` → `share` |
 
 ### SC-06 — Secondary frequency regulation
 
-| | File | Selection | Figure |
-|---|---|---|---|
-| ☐ | `public/figures/sfr/block-diagram.png` | — | Fig 3.8 — Secondary frequency regulation control flowchart |
-| ☐ | `public/figures/sfr/add-l1-freq.png` | `add\|l1\|freq` | Fig 4.32 — Frequency restoration after a 90 MW step load, with and without BESS. |
-| ☐ | `public/figures/sfr/add-l1-share.png` | `add\|l1\|share` | Fig 4.33 — Active power sharing through primary and secondary response. |
-| ☐ | `public/figures/sfr/add-l2-freq.png` | `add\|l2\|freq` | Fig TBD — Frequency restoration for load adding, option 2. |
-| ☐ | `public/figures/sfr/add-l2-share.png` | `add\|l2\|share` | Fig TBD — Active power sharing for load adding, option 2. |
-| ☐ | `public/figures/sfr/add-l3-freq.png` | `add\|l3\|freq` | Fig TBD — Frequency restoration for load adding, option 3. |
-| ☐ | `public/figures/sfr/add-l3-share.png` | `add\|l3\|share` | Fig TBD — Active power sharing for load adding, option 3. |
-| ☐ | `public/figures/sfr/shed-l1-freq.png` | `shed\|l1\|freq` | Fig TBD — Frequency restoration for load shedding, option 1. |
-| ☐ | `public/figures/sfr/shed-l1-share.png` | `shed\|l1\|share` | Fig TBD — Active power sharing for load shedding, option 1. |
-| ☐ | `public/figures/sfr/shed-l2-freq.png` | `shed\|l2\|freq` | Fig TBD — Frequency restoration for load shedding, option 2. |
-| ☐ | `public/figures/sfr/shed-l2-share.png` | `shed\|l2\|share` | Fig TBD — Active power sharing for load shedding, option 2. |
-| ☐ | `public/figures/sfr/shed-l3-freq.png` | `shed\|l3\|freq` | Fig TBD — Frequency restoration for load shedding, option 3. |
-| ☐ | `public/figures/sfr/shed-l3-share.png` | `shed\|l3\|share` | Fig TBD — Active power sharing for load shedding, option 3. |
+| | Drop the image here | Shown when you select |
+|---|---|---|
+| ☐ | `public/figures/sfr/block-diagram.png` | always — before any selection |
+| ☐ | `public/figures/sfr/add/l1/freq.png` | `add` → `l1` → `freq` |
+| ☐ | `public/figures/sfr/add/l1/share.png` | `add` → `l1` → `share` |
+| ☐ | `public/figures/sfr/add/l2/freq.png` | `add` → `l2` → `freq` |
+| ☐ | `public/figures/sfr/add/l2/share.png` | `add` → `l2` → `share` |
+| ☐ | `public/figures/sfr/add/l3/freq.png` | `add` → `l3` → `freq` |
+| ☐ | `public/figures/sfr/add/l3/share.png` | `add` → `l3` → `share` |
+| ☐ | `public/figures/sfr/shed/l1/freq.png` | `shed` → `l1` → `freq` |
+| ☐ | `public/figures/sfr/shed/l1/share.png` | `shed` → `l1` → `share` |
+| ☐ | `public/figures/sfr/shed/l2/freq.png` | `shed` → `l2` → `freq` |
+| ☐ | `public/figures/sfr/shed/l2/share.png` | `shed` → `l2` → `share` |
+| ☐ | `public/figures/sfr/shed/l3/freq.png` | `shed` → `l3` → `freq` |
+| ☐ | `public/figures/sfr/shed/l3/share.png` | `shed` → `l3` → `share` |
 
 **42 figures in total.**
 
