@@ -1,0 +1,74 @@
+/* Self-hosted faces, latin subset only - bundled into dist/assets,
+   never fetched from a CDN. */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply relative bg-white font-sans text-base text-ink;
+  }
+
+  /* Page wash from the design canvas, held back to a masthead band. A
+     full-height field reads as a wall of pink on a projector and drops the
+     contrast of body text sitting on top of it. */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 520px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      #ffb3b3 0%,
+      #ffd8d8 38%,
+      #ffffff 100%
+    );
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .caps {
+    @apply font-mono uppercase tracking-caps;
+  }
+
+  .panel {
+    @apply border border-line bg-surface;
+  }
+
+  .panel-head {
+    @apply flex items-center justify-between gap-4 border-b border-line px-5 py-3.5;
+  }
+
+  .panel-title {
+    @apply caps text-meta font-semibold text-ink;
+  }
+
+  /* Hatched fill used wherever a MATLAB export has not been dropped in yet. */
+  .plot-hatch {
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      135deg,
+      #ffffff 0 14px,
+      #f6f6f3 14px 28px
+    );
+  }
+}
